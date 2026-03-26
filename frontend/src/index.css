@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Boutique Elegant Theme */
+    --background: 30 30% 98%;
+    --foreground: 350 25% 15%;
+
+    --card: 30 25% 97%;
+    --card-foreground: 350 25% 15%;
+
+    --popover: 30 30% 98%;
+    --popover-foreground: 350 25% 15%;
+
+    /* Rich Burgundy Primary */
+    --primary: 345 72% 32%;
+    --primary-foreground: 30 30% 98%;
+
+    /* Warm Gold Secondary */
+    --secondary: 43 75% 52%;
+    --secondary-foreground: 350 25% 15%;
+
+    /* Cream/Beige Muted */
+    --muted: 35 25% 92%;
+    --muted-foreground: 350 15% 45%;
+
+    /* Gold Accent */
+    --accent: 43 75% 52%;
+    --accent-foreground: 350 25% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 30 30% 98%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 345 72% 32%;
+
+    --radius: 0.5rem;
+
+    /* Custom Boutique Colors */
+    --burgundy: 345 72% 32%;
+    --burgundy-light: 345 65% 45%;
+    --burgundy-dark: 345 75% 22%;
+    --gold: 43 75% 52%;
+    --gold-light: 43 70% 65%;
+    --gold-dark: 43 80% 40%;
+    --cream: 35 40% 95%;
+    --cream-dark: 35 30% 90%;
+    --champagne: 40 35% 88%;
+    --rose: 350 60% 92%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(345 72% 32%) 0%, hsl(345 75% 22%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 75% 52%) 0%, hsl(43 80% 40%) 100%);
+    --gradient-overlay: linear-gradient(180deg, rgba(139, 21, 56, 0.8) 0%, rgba(139, 21, 56, 0.95) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(35 40% 95%) 0%, hsl(35 30% 90%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(345 72% 32% / 0.08);
+    --shadow-md: 0 8px 24px -8px hsl(345 72% 32% / 0.12);
+    --shadow-lg: 0 16px 48px -12px hsl(345 72% 32% / 0.18);
+    --shadow-gold: 0 4px 20px -4px hsl(43 75% 52% / 0.3);
+    --shadow-card: 0 4px 16px -4px hsl(345 72% 32% / 0.1);
+
+    --sidebar-background: 35 40% 95%;
+    --sidebar-foreground: 350 25% 15%;
+    --sidebar-primary: 345 72% 32%;
+    --sidebar-primary-foreground: 30 30% 98%;
+    --sidebar-accent: 43 75% 52%;
+    --sidebar-accent-foreground: 350 25% 15%;
+    --sidebar-border: 35 20% 88%;
+    --sidebar-ring: 345 72% 32%;
+  }
+
+  .dark {
+    --background: 350 25% 8%;
+    --foreground: 30 30% 95%;
+
+    --card: 350 22% 12%;
+    --card-foreground: 30 30% 95%;
+
+    --popover: 350 22% 12%;
+    --popover-foreground: 30 30% 95%;
+
+    --primary: 345 65% 55%;
+    --primary-foreground: 350 25% 8%;
+
+    --secondary: 43 70% 55%;
+    --secondary-foreground: 350 25% 8%;
+
+    --muted: 350 20% 18%;
+    --muted-foreground: 30 20% 65%;
+
+    --accent: 43 70% 55%;
+    --accent-foreground: 350 25% 8%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 30 30% 95%;
+
+    --border: 350 20% 20%;
+    --input: 350 20% 20%;
+    --ring: 345 65% 55%;
+
+    --sidebar-background: 350 25% 10%;
+    --sidebar-foreground: 30 30% 95%;
+    --sidebar-primary: 345 65% 55%;
+    --sidebar-primary-foreground: 350 25% 8%;
+    --sidebar-accent: 43 70% 55%;
+    --sidebar-accent-foreground: 350 25% 8%;
+    --sidebar-border: 350 20% 20%;
+    --sidebar-ring: 345 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Lato', sans-serif;
+    font-size: 1.05rem; /* Slightly increased from default */
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .boutique-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .boutique-section {
+    @apply py-16 md:py-24;
+  }
+
+  .boutique-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .boutique-subheading {
+    @apply text-xl md:text-2xl font-medium;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .boutique-card {
+    @apply bg-card rounded-lg overflow-hidden transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .boutique-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+
+  .gold-accent {
+    @apply text-secondary;
+  }
+
+  .burgundy-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .gold-gradient {
+    background: var(--gradient-gold);
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md bg-background/80;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-300;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--cream)) 0%,
+      hsl(var(--gold-light)) 50%,
+      hsl(var(--cream)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
